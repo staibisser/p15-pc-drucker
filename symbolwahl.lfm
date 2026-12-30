@@ -1,0 +1,103 @@
+object FensterSymbole: TFensterSymbole
+  Left = 280
+  Top = 140
+  Width = 700
+  Height = 520
+  Caption = 'Symbol ausw'#228'hlen'
+  ClientHeight = 520
+  ClientWidth = 700
+  Constraints.MinHeight = 380
+  Constraints.MinWidth = 640
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  Position = poMainFormCenter
+  object LblSuche: TLabel
+    Left = 12
+    Top = 17
+    Width = 60
+    Height = 16
+    Caption = 'Suchen'
+  end
+  object EdtSuche: TEdit
+    Left = 76
+    Top = 12
+    Width = 612
+    Height = 26
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = EdtSucheChange
+    TabOrder = 0
+  end
+  object GrdSymbole: TDrawGrid
+    Left = 12
+    Top = 48
+    Width = 676
+    Height = 380
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    AutoAdvance = aaNone
+    ColCount = 6
+    DefaultColWidth = 96
+    DefaultRowHeight = 92
+    DefaultDrawing = False
+    FixedCols = 0
+    FixedRows = 0
+    GridLineWidth = 0
+    Options = [goThumbTracking, goDrawFocusSelected]
+    RowCount = 3
+    ScrollBars = ssVertical
+    OnDblClick = GrdSymboleDblClick
+    OnDrawCell = GrdSymboleDrawCell
+    OnSelectCell = GrdSymboleSelectCell
+    TabOrder = 1
+  end
+  object LblOrdner: TLabel
+    Left = 12
+    Top = 438
+    Width = 676
+    Height = 16
+    Anchors = [akLeft, akRight, akBottom]
+    AutoSize = False
+    ShowHint = True
+  end
+  object BtnZeigen: TButton
+    Left = 12
+    Top = 480
+    Width = 120
+    Height = 28
+    Anchors = [akLeft, akBottom]
+    Caption = 'Ordner '#246'ffnen'
+    OnClick = BtnZeigenClick
+    TabOrder = 2
+  end
+  object BtnAktualisieren: TButton
+    Left = 138
+    Top = 480
+    Width = 120
+    Height = 28
+    Anchors = [akLeft, akBottom]
+    Caption = 'Neu einlesen'
+    OnClick = BtnAktualisierenClick
+    TabOrder = 3
+  end
+  object BtnSchliessen: TButton
+    Left = 482
+    Top = 480
+    Width = 100
+    Height = 28
+    Anchors = [akRight, akBottom]
+    Cancel = True
+    Caption = 'Schliessen'
+    ModalResult = 2
+    TabOrder = 4
+  end
+  object BtnEinfuegen: TButton
+    Left = 588
+    Top = 480
+    Width = 100
+    Height = 28
+    Anchors = [akRight, akBottom]
+    Caption = 'Einf'#252'gen'
+    Default = True
+    ModalResult = 1
+    TabOrder = 5
+  end
+end

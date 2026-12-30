@@ -1,0 +1,197 @@
+object FensterFormate: TFensterFormate
+  Left = 300
+  Top = 200
+  Width = 470
+  Height = 460
+  BorderStyle = bsDialog
+  Caption = 'Etikettenformate'
+  ClientHeight = 460
+  ClientWidth = 470
+  Position = poMainFormCenter
+  object LstFormate: TListBox
+    Left = 12
+    Top = 12
+    Width = 200
+    Height = 364
+    ItemHeight = 0
+    OnClick = LstFormateClick
+    TabOrder = 0
+  end
+  object BtnNeu: TButton
+    Left = 12
+    Top = 384
+    Width = 96
+    Height = 28
+    Caption = 'Neu'
+    OnClick = BtnNeuClick
+    TabOrder = 1
+  end
+  object BtnLoeschen: TButton
+    Left = 116
+    Top = 384
+    Width = 96
+    Height = 28
+    Caption = 'L'#246'schen'
+    OnClick = BtnLoeschenClick
+    TabOrder = 2
+  end
+  object LblName: TLabel
+    Left = 228
+    Top = 12
+    Width = 80
+    Height = 16
+    Caption = 'Name'
+  end
+  object EdtName: TEdit
+    Left = 228
+    Top = 30
+    Width = 230
+    Height = 26
+    OnChange = FeldGeaendert
+    TabOrder = 3
+  end
+  object LblLaenge: TLabel
+    Left = 228
+    Top = 66
+    Width = 80
+    Height = 16
+    Caption = 'L'#228'nge (mm)'
+  end
+  object SpnLaenge: TSpinEdit
+    Left = 228
+    Top = 84
+    Width = 100
+    Height = 26
+    MaxValue = 300
+    MinValue = 10
+    Value = 30
+    OnChange = FeldGeaendert
+    TabOrder = 4
+  end
+  object LblBand: TLabel
+    Left = 228
+    Top = 120
+    Width = 80
+    Height = 16
+    Caption = 'Band'
+  end
+  object CmbBand: TComboBox
+    Left = 228
+    Top = 138
+    Width = 230
+    Height = 26
+    Style = csDropDownList
+    AutoSize = False
+    Items.Strings = (
+      'Etiketten mit L'#252'cke'
+      'Endlosband'
+    )
+    ItemIndex = 0
+    Text = 'Etiketten mit L'#252'cke'
+    OnChange = FeldGeaendert
+    TabOrder = 5
+  end
+  object LblStreifen: TLabel
+    Left = 228
+    Top = 174
+    Width = 200
+    Height = 16
+    Caption = 'Links unbedruckt (mm)'
+  end
+  object SpnStreifen: TSpinEdit
+    Left = 228
+    Top = 192
+    Width = 100
+    Height = 26
+    MaxValue = 290
+    MinValue = 0
+    Value = 0
+    OnChange = FeldGeaendert
+    TabOrder = 6
+  end
+  object ChkKopie: TCheckBox
+    Left = 228
+    Top = 228
+    Width = 230
+    Height = 22
+    Caption = 'Rechte H'#228'lfte = Kopie der linken'
+    OnChange = FeldGeaendert
+    TabOrder = 7
+  end
+  object ChkGedreht: TCheckBox
+    Left = 228
+    Top = 254
+    Width = 230
+    Height = 22
+    Caption = 'Um 180'#176' gedreht drucken'
+    OnChange = FeldGeaendert
+    TabOrder = 8
+  end
+  object LblVersatz: TLabel
+    Left = 228
+    Top = 286
+    Width = 112
+    Height = 16
+    Caption = 'Druck schieben'
+  end
+  object SpnVersatz: TFloatSpinEdit
+    Left = 228
+    Top = 304
+    Width = 100
+    Height = 26
+    DecimalPlaces = 2
+    Increment = 0.25
+    MaxValue = 10
+    MinValue = -10
+    OnChange = FeldGeaendert
+    TabOrder = 9
+  end
+  object LblKopieVersatz: TLabel
+    Left = 350
+    Top = 286
+    Width = 112
+    Height = 16
+    Caption = 'Kopie schieben'
+  end
+  object SpnKopieVersatz: TFloatSpinEdit
+    Left = 350
+    Top = 304
+    Width = 100
+    Height = 26
+    DecimalPlaces = 2
+    Increment = 0.25
+    MaxValue = 10
+    MinValue = -10
+    OnChange = FeldGeaendert
+    TabOrder = 10
+  end
+  object LblHinweis: TLabel
+    Left = 228
+    Top = 338
+    Width = 230
+    Height = 40
+    AutoSize = False
+    Caption = 'In mm, plus = nach rechts. Der P15 druckt immer 12 mm hoch.'
+    WordWrap = True
+  end
+  object BtnAbbrechen: TButton
+    Left = 252
+    Top = 420
+    Width = 100
+    Height = 28
+    Caption = 'Abbrechen'
+    Cancel = True
+    ModalResult = 2
+    TabOrder = 11
+  end
+  object BtnOk: TButton
+    Left = 358
+    Top = 420
+    Width = 100
+    Height = 28
+    Caption = 'OK'
+    Default = True
+    ModalResult = 1
+    TabOrder = 12
+  end
+end

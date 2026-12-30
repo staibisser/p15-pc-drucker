@@ -1,0 +1,135 @@
+P15 Etiketten
+=============
+
+Mit Lazarus kompilieren (Mac, macOS 15 oder neuer)
+  1. p15etiketten.lpi in Lazarus oeffnen. Der Build-Modus ist "Mac".
+  2. Cmd+F9 druecken. Danach liegt die fertige App p15etiketten.app im selben
+     Ordner. Ein Skript im Terminal ist nicht noetig: Lazarus ruft nach dem
+     Kompilieren selbst mac_app.sh auf.
+  3. Im Finder p15etiketten.app doppelklicken. Fragt macOS nach
+     Bluetooth: "Erlauben". Nach einem neuen Bau kann macOS erneut
+     fragen.
+
+  Aus Lazarus starten: "Start ohne Debugger" oeffnet dieselbe App wie der
+  Finder. Mit Debugger (F9) kann macOS das Programm beim Suchen des Druckers
+  beenden, weil dann Lazarus als verantwortliches Programm gelten kann.
+  Wurde p15etiketten.app geloescht, zuerst wieder Cmd+F9 druecken.
+
+  Ohne Lazarus-Fenster: im Terminal "bash mac_bauen.sh" baut und startet.
+
+Start unter Windows (64 Bit)
+  p15etiketten.exe doppelklicken. Der Ordner "simpleble" muss daneben liegen.
+  Zum Kompilieren in Lazarus den Build-Modus "Windows" waehlen.
+
+Etikett gestalten
+  - Oben das Format waehlen. "Formate ..." legt eigene Formate an.
+  - "+ Text", "+ Symbol" oder "+ Bild ..." fuegt ein Element ein.
+  - Element ziehen: verschieben. Blaue Ecke ziehen: Groesse aendern.
+  - Pfeiltasten verschieben um einen Druckpunkt (0,125 mm), mit
+    Umschalttaste um 1 mm. Entf oder Rueckschritt loescht.
+  - Rechts stehen die Eigenschaften des angeklickten Elements.
+  - Die Vorschau zeigt genau die Punkte, die gedruckt werden.
+  - Speichern legt das Etikett mit allen Bildern in einer .p15-Datei ab.
+
+Kabeletiketten
+  - Das Format "Kabel 109 x 12 mm" hat links 35 mm unbedruckten Streifen und
+    danach zwei gleiche Breiten von je 37 mm.
+  - Bearbeitet wird nur die linke Breite, oben gross dargestellt. Die rechte
+    ist immer eine genaue Kopie. Unten ist das ganze Etikett zu sehen.
+  - Sitzt der Druck am falschen Ende: "Formate ...", beim Kabelformat den
+    Haken "Um 180 Grad gedreht drucken" umstellen.
+  - Laenge und Streifen lassen sich dort ebenfalls anpassen.
+  - "Druck schieben" gleicht aus, wenn die linke Breite im Druck zu weit links
+    oder rechts sitzt, "Kopie schieben" dasselbe fuer die rechte. Plus schiebt
+    nach rechts. Die Vorschau aendert sich dadurch nicht.
+
+Symbole
+  - "+ Symbol ..." zeigt die eingebauten Symbole und alle PNG- und SVG-Dateien
+    aus dem Ordner "Symbole". Unterordner sind erlaubt, "Suchen" filtert nach
+    dem Namen. "Neu einlesen" holt Dateien, die eben erst dazugekommen sind.
+  - Gut geeignet sind einfarbige Symbole. Texte, Farbverlaeufe und Masken in
+    SVG-Dateien werden nicht gezeichnet; solche Bilder als PNG ablegen.
+
+Serie aus einer CSV-Datei
+  - Jede Zeile ergibt ein Etikett, getrennt mit Strichpunkt: Zeile1;Zeile2;
+  - Zuerst ein Etikett als Vorlage oeffnen oder gestalten, dann "Serie ..." und
+    die CSV-Datei waehlen. Etiketten an- oder abhaken, dann "Serie drucken".
+  - Die Spalten kommen untereinander in das erste Textfeld der Vorlage.
+    Schrift, Groesse und Symbole der Vorlage bleiben. Ohne Textfeld wird eines
+    angelegt.
+  - Sollen die Spalten an verschiedene Stellen, in der Vorlage {1}, {2} usw. in
+    die Textfelder schreiben: {1} wird durch die erste Spalte ersetzt.
+  - Eine Titelzeile in der Datei einfach abhaken.
+
+Serie mit Symbolen
+  - Aufbau: Symbol;Zeile1;Zeile2;  zum Beispiel  PV-Modul;String 1;Dach Sued;
+  - Haken "Erste Spalte ist ein Symbolname" setzen. Beginnt die Datei mit der
+    Titelzeile Symbol;Zeile1;Zeile2; setzt er sich von selbst.
+  - Der Name ist der Dateiname im Ordner "Symbole" ohne Endung oder der Name
+    eines eingebauten Symbols. Er steht unter "+ Symbol ..." unten im Fenster,
+    wenn man ein Symbol anklickt. Gross und klein ist egal.
+  - Symbol links und Text rechts werden von selbst angeordnet. Vom offenen
+    Etikett zaehlen nur das Format und die Schriftart.
+  - Leere erste Spalte: nur Text. Nur ein Symbolname: grosses Symbol.
+  - Zeilen, deren Symbol es nicht gibt, tragen "SYMBOL FEHLT" und werden nicht
+    gedruckt.
+
+Kabelliste aus ProfiCAD
+  - Zuerst ein Etikett im gewuenschten Format oeffnen, zum Beispiel "Kabel
+    109 x 12 mm", dann "Serie ..." und die Kabelliste (CSV) waehlen. Das
+    Programm erkennt sie von selbst und sortiert nach Kabelname.
+  - Oben waehlen, was in den drei Zeilen steht: Kabelname, Von und Nach, Typ,
+    Laenge oder leer. Die Wahl bleibt gespeichert. Von und Nach sind nur die
+    Geraete, ohne Klemmen.
+  - Eigene Anordnung: ein Etikett mit {1}, {2} und {3} in den Textfeldern
+    gestalten. Dort kommen die drei Zeilen hinein.
+  - "MEHRFACH" heisst: Der Kabelname gehoert zu mehreren Verbindungen, etwa
+    wenn eine Nummer doppelt vergeben ist. Jede bekommt ein eigenes Etikett.
+    Nicht gewuenschte abhaken.
+  - Ueber der Vorschau stehen Hinweise zum Pruefen des Plans: mehrfache
+    Kabelnamen, Luecken in der Nummerierung, Kabel mit nur einem Ende und
+    Klemmen ohne Gegenstueck. Gedruckt werden kann trotzdem.
+  - Erwartet wird: Name, Typ, Laenge, Klemmen von, zwei Spalten Adern, Klemmen
+    nach, getrennt mit Tabulator.
+
+Ordner neben der App
+  Symbole             eigene Symbole
+  Etiketten           gespeicherte Etiketten (.p15)
+  Etiketten/Archiv    gedruckte Etiketten
+  Beide Ordner liegen immer direkt neben p15etiketten.app (Windows: neben
+  p15etiketten.exe) und werden angelegt, wenn sie fehlen. Neu kompilieren
+  aendert daran nichts. Wird die App verschoben, die Ordner mitnehmen.
+
+Drucken
+  "Drucken" sucht den Drucker beim ersten Mal selbst. Die Marklife-App auf dem
+  Handy muss geschlossen sein. Waehrend des Drucks heisst der Knopf "Anhalten":
+  das laufende Etikett wird fertig gedruckt, die uebrigen nicht mehr.
+
+Archiv
+  Jedes fertig gedruckte Etikett kommt von selbst ins Archiv. "Archiv ..." zeigt
+  alle, die neuesten zuerst. Suchen, auswaehlen und "Oeffnen" holt eines zum
+  Aendern oder Nachdrucken zurueck. Wird genau dasselbe Etikett nochmals
+  gedruckt, bleibt es ein Eintrag mit neuem Datum und hoeherer Stueckzahl.
+
+Aufbau des Programms
+  etikett.pas        Daten des Etiketts, Laden und Speichern
+  symbole.pas        eingebaute Symbole
+  zeichnen.pas       wandelt das Etikett in Druckpunkte um
+  ansicht.pas        Arbeitsflaeche mit Mausbedienung
+  formate.pas        eigene Etikettenformate
+  archiv.pas         Archiv der gedruckten Etiketten
+  serie.pas          CSV-Datei lesen, Serie auswaehlen
+  kabelliste.pas     Kabelliste aus ProfiCAD auswerten
+  symbolwahl.pas     Symbole aus dem Ordner waehlen
+  svgbild.pas        zeichnet SVG-Dateien
+  hauptfenster.pas   Hauptfenster
+  p15protokoll.pas   Druckbefehle des P15
+  p15drucker.pas     Bluetooth
+  p15gleitkomma.pas  verhindert Abstuerze in macOS-Grafikfunktionen
+  tests/             Pruefung ohne Drucker
+  mac_app.sh         macht nach dem Kompilieren die App fertig (nur Mac)
+  mac_bauen.sh       kompiliert und startet ohne Lazarus-Fenster (nur Mac)
+
+Fremde Teile
+  simpleble/  SimpleBLE, unveraendert, siehe simpleble/LICENSE.md. Nur fuer
+  nichtkommerzielle Nutzung kostenlos. Alle Quellen: FREMDE-TEILE.md

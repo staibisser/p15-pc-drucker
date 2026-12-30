@@ -1,0 +1,510 @@
+object FensterHaupt: TFensterHaupt
+  Left = 200
+  Top = 100
+  Width = 960
+  Height = 640
+  Caption = 'P15 Etiketten'
+  ClientHeight = 640
+  ClientWidth = 960
+  Constraints.MinHeight = 600
+  Constraints.MinWidth = 900
+  Menu = Menue
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  object BtnText: TButton
+    Left = 12
+    Top = 12
+    Width = 90
+    Height = 28
+    Caption = '+ Text'
+    OnClick = BtnTextClick
+    TabOrder = 0
+  end
+  object BtnSymbol: TButton
+    Left = 108
+    Top = 12
+    Width = 90
+    Height = 28
+    Caption = '+ Symbol ...'
+    OnClick = BtnSymbolClick
+    TabOrder = 1
+  end
+  object BtnBild: TButton
+    Left = 204
+    Top = 12
+    Width = 90
+    Height = 28
+    Caption = '+ Bild ...'
+    OnClick = BtnBildClick
+    TabOrder = 2
+  end
+  object LblFormat: TLabel
+    Left = 330
+    Top = 18
+    Width = 80
+    Height = 16
+    Caption = 'Etikett'
+  end
+  object CmbFormat: TComboBox
+    Left = 384
+    Top = 13
+    Width = 200
+    Height = 26
+    Style = csDropDownList
+    AutoSize = False
+    OnChange = CmbFormatChange
+    TabOrder = 3
+  end
+  object BtnFormate: TButton
+    Left = 592
+    Top = 12
+    Width = 90
+    Height = 28
+    Caption = 'Formate ...'
+    OnClick = BtnFormateClick
+    TabOrder = 4
+  end
+  object BtnArchiv: TButton
+    Left = 694
+    Top = 12
+    Width = 90
+    Height = 28
+    Caption = 'Archiv ...'
+    OnClick = BtnArchivClick
+    TabOrder = 20
+  end
+  object BtnSerie: TButton
+    Left = 790
+    Top = 12
+    Width = 90
+    Height = 28
+    Caption = 'Serie ...'
+    OnClick = BtnSerieClick
+    TabOrder = 21
+  end
+  object PnlAnsicht: TPanel
+    Left = 12
+    Top = 52
+    Width = 670
+    Height = 410
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    BevelOuter = bvNone
+    TabOrder = 5
+  end
+  object GrpElement: TGroupBox
+    Left = 694
+    Top = 46
+    Width = 254
+    Height = 416
+    Anchors = [akTop, akRight, akBottom]
+    Caption = 'Ausgew'#228'hltes Element'
+    ClientHeight = 396
+    ClientWidth = 250
+    TabOrder = 6
+    object LblLeer: TLabel
+      Left = 10
+      Top = 12
+      Width = 230
+      Height = 60
+      AutoSize = False
+      Caption = 'Nichts ausgew'#228'hlt. F'#252'ge oben ein Element hinzu oder klicke eines auf dem Etikett an.'
+      WordWrap = True
+    end
+    object PnlText: TPanel
+      Left = 0
+      Top = 0
+      Width = 250
+      Height = 236
+      BevelOuter = bvNone
+      ClientHeight = 236
+      ClientWidth = 250
+      TabOrder = 0
+      object MemText: TMemo
+        Left = 10
+        Top = 6
+        Width = 230
+        Height = 82
+        ScrollBars = ssAutoVertical
+        WordWrap = False
+        OnChange = EigenschaftGeaendert
+        TabOrder = 0
+      end
+      object LblSchrift: TLabel
+        Left = 10
+        Top = 96
+        Width = 80
+        Height = 16
+        Caption = 'Schrift'
+      end
+      object CmbSchrift: TComboBox
+        Left = 10
+        Top = 114
+        Width = 230
+        Height = 26
+        Style = csDropDownList
+        AutoSize = False
+        OnChange = EigenschaftGeaendert
+        TabOrder = 1
+      end
+      object LblGroesse: TLabel
+        Left = 10
+        Top = 148
+        Width = 80
+        Height = 16
+        Caption = 'Gr'#246'sse (0 = automatisch)'
+      end
+      object SpnGroesse: TSpinEdit
+        Left = 10
+        Top = 167
+        Width = 80
+        Height = 26
+        MaxValue = 96
+        OnChange = EigenschaftGeaendert
+        TabOrder = 2
+      end
+      object ChkFett: TCheckBox
+        Left = 150
+        Top = 169
+        Width = 60
+        Height = 22
+        Caption = 'Fett'
+        OnChange = EigenschaftGeaendert
+        TabOrder = 3
+      end
+      object LblAusrichtung: TLabel
+        Left = 10
+        Top = 206
+        Width = 80
+        Height = 16
+        Caption = 'Ausrichtung'
+      end
+      object CmbAusrichtung: TComboBox
+        Left = 100
+        Top = 202
+        Width = 140
+        Height = 26
+        Style = csDropDownList
+        AutoSize = False
+        Items.Strings = (
+      'Links'
+      'Mitte'
+      'Rechts'
+    )
+        ItemIndex = 0
+        Text = 'Links'
+        OnChange = EigenschaftGeaendert
+        TabOrder = 4
+      end
+    end
+    object PnlSymbol: TPanel
+      Left = 0
+      Top = 0
+      Width = 250
+      Height = 60
+      BevelOuter = bvNone
+      ClientHeight = 60
+      ClientWidth = 250
+      TabOrder = 1
+      object LblSymbol: TLabel
+        Left = 10
+        Top = 8
+        Width = 80
+        Height = 16
+        Caption = 'Symbol'
+      end
+      object CmbSymbol: TComboBox
+        Left = 10
+        Top = 26
+        Width = 230
+        Height = 26
+        Style = csDropDownList
+        AutoSize = False
+        DropDownCount = 16
+        OnChange = EigenschaftGeaendert
+        TabOrder = 0
+      end
+    end
+    object PnlBild: TPanel
+      Left = 0
+      Top = 0
+      Width = 250
+      Height = 60
+      BevelOuter = bvNone
+      ClientHeight = 60
+      ClientWidth = 250
+      TabOrder = 2
+      object ChkRaster: TCheckBox
+        Left = 10
+        Top = 12
+        Width = 230
+        Height = 22
+        Caption = 'Foto in Punkte aufl'#246'sen'
+        OnChange = EigenschaftGeaendert
+        TabOrder = 0
+      end
+    end
+    object LblX: TLabel
+      Left = 10
+      Top = 244
+      Width = 80
+      Height = 16
+      Caption = 'Von links (mm)'
+    end
+    object SpnX: TFloatSpinEdit
+      Left = 10
+      Top = 262
+      Width = 110
+      Height = 26
+      DecimalPlaces = 2
+      Increment = 0.5
+      MaxValue = 300
+      OnChange = EigenschaftGeaendert
+      TabOrder = 3
+    end
+    object LblY: TLabel
+      Left = 130
+      Top = 244
+      Width = 80
+      Height = 16
+      Caption = 'Von oben (mm)'
+    end
+    object SpnY: TFloatSpinEdit
+      Left = 130
+      Top = 262
+      Width = 110
+      Height = 26
+      DecimalPlaces = 2
+      Increment = 0.5
+      MaxValue = 12
+      OnChange = EigenschaftGeaendert
+      TabOrder = 4
+    end
+    object LblB: TLabel
+      Left = 10
+      Top = 294
+      Width = 80
+      Height = 16
+      Caption = 'Breite (mm)'
+    end
+    object SpnB: TFloatSpinEdit
+      Left = 10
+      Top = 312
+      Width = 110
+      Height = 26
+      DecimalPlaces = 2
+      Increment = 0.5
+      MaxValue = 300
+      OnChange = EigenschaftGeaendert
+      TabOrder = 5
+    end
+    object LblH: TLabel
+      Left = 130
+      Top = 294
+      Width = 80
+      Height = 16
+      Caption = 'H'#246'he (mm)'
+    end
+    object SpnH: TFloatSpinEdit
+      Left = 130
+      Top = 312
+      Width = 110
+      Height = 26
+      DecimalPlaces = 2
+      Increment = 0.5
+      MaxValue = 12
+      OnChange = EigenschaftGeaendert
+      TabOrder = 6
+    end
+    object BtnDuplizieren: TButton
+      Left = 10
+      Top = 352
+      Width = 92
+      Height = 28
+      Caption = 'Duplizieren'
+      OnClick = BtnDuplizierenClick
+      TabOrder = 7
+    end
+    object BtnVorn: TButton
+      Left = 106
+      Top = 352
+      Width = 66
+      Height = 28
+      Caption = 'Vorne'
+      OnClick = BtnVornClick
+      TabOrder = 8
+    end
+    object BtnLoeschen: TButton
+      Left = 176
+      Top = 352
+      Width = 66
+      Height = 28
+      Caption = 'L'#246'schen'
+      OnClick = BtnLoeschenClick
+      TabOrder = 9
+    end
+  end
+  object LblDrucker: TLabel
+    Left = 12
+    Top = 478
+    Width = 80
+    Height = 16
+    Caption = 'Drucker'
+    Anchors = [akLeft, akBottom]
+  end
+  object CmbDrucker: TComboBox
+    Left = 12
+    Top = 496
+    Width = 220
+    Height = 26
+    Style = csDropDownList
+    AutoSize = False
+    Anchors = [akLeft, akBottom]
+    TabOrder = 7
+  end
+  object BtnSuchen: TButton
+    Left = 240
+    Top = 495
+    Width = 80
+    Height = 28
+    Caption = 'Suchen'
+    OnClick = BtnSuchenClick
+    Anchors = [akLeft, akBottom]
+    TabOrder = 8
+  end
+  object LblDichte: TLabel
+    Left = 340
+    Top = 478
+    Width = 80
+    Height = 16
+    Caption = 'Schw'#228'rze'
+    Anchors = [akLeft, akBottom]
+  end
+  object CmbDichte: TComboBox
+    Left = 340
+    Top = 496
+    Width = 120
+    Height = 26
+    Style = csDropDownList
+    AutoSize = False
+    Items.Strings = (
+      'Hell'
+      'Normal'
+      'Dunkel'
+    )
+    ItemIndex = 1
+    Text = 'Normal'
+    Anchors = [akLeft, akBottom]
+    TabOrder = 9
+  end
+  object LblAnzahl: TLabel
+    Left = 476
+    Top = 478
+    Width = 80
+    Height = 16
+    Caption = 'Anzahl'
+    Anchors = [akLeft, akBottom]
+  end
+  object SpnAnzahl: TSpinEdit
+    Left = 476
+    Top = 496
+    Width = 70
+    Height = 26
+    MaxValue = 100
+    MinValue = 1
+    Value = 1
+    Anchors = [akLeft, akBottom]
+    TabOrder = 10
+  end
+  object BtnDrucken: TButton
+    Left = 562
+    Top = 488
+    Width = 120
+    Height = 36
+    Caption = 'Drucken'
+    OnClick = BtnDruckenClick
+    Anchors = [akLeft, akBottom]
+    TabOrder = 11
+  end
+  object MemProtokoll: TMemo
+    Left = 12
+    Top = 536
+    Width = 936
+    Height = 72
+    Anchors = [akLeft, akRight, akBottom]
+    ReadOnly = True
+    ScrollBars = ssAutoVertical
+    TabOrder = 12
+  end
+  object Menue: TMainMenu
+    Left = 560
+    Top = 120
+    object MnuDatei: TMenuItem
+      Caption = 'Datei'
+      object MnuNeu: TMenuItem
+        Caption = 'Neu'
+        OnClick = MnuNeuClick
+      end
+      object MnuOeffnen: TMenuItem
+        Caption = #214'ffnen ...'
+        OnClick = MnuOeffnenClick
+      end
+      object MnuArchiv: TMenuItem
+        Caption = 'Archiv ...'
+        OnClick = BtnArchivClick
+      end
+      object MnuSpeichern: TMenuItem
+        Caption = 'Speichern'
+        OnClick = MnuSpeichernClick
+      end
+      object MnuSpeichernUnter: TMenuItem
+        Caption = 'Speichern unter ...'
+        OnClick = MnuSpeichernUnterClick
+      end
+      object MnuDrucken: TMenuItem
+        Caption = 'Drucken'
+        OnClick = BtnDruckenClick
+      end
+      object MnuSerie: TMenuItem
+        Caption = 'Serie aus CSV-Datei ...'
+        OnClick = BtnSerieClick
+      end
+    end
+    object MnuBearbeiten: TMenuItem
+      Caption = 'Bearbeiten'
+      object MnuRueckgaengig: TMenuItem
+        Caption = 'R'#252'ckg'#228'ngig'
+        OnClick = MnuRueckgaengigClick
+      end
+      object MnuWiederholen: TMenuItem
+        Caption = 'Wiederholen'
+        OnClick = MnuWiederholenClick
+      end
+      object MnuDuplizieren: TMenuItem
+        Caption = 'Element duplizieren'
+        OnClick = BtnDuplizierenClick
+      end
+    end
+  end
+  object DlgBild: TOpenPictureDialog
+    Title = 'Bild einf'#252'gen'
+    Left = 560
+    Top = 180
+  end
+  object DlgOeffnen: TOpenDialog
+    Title = 'Etikett '#246'ffnen'
+    DefaultExt = '.p15'
+    Filter = 'P15-Etikett (*.p15)|*.p15'
+    Left = 560
+    Top = 240
+  end
+  object DlgSpeichern: TSaveDialog
+    Title = 'Etikett speichern'
+    DefaultExt = '.p15'
+    Filter = 'P15-Etikett (*.p15)|*.p15'
+    Options = [ofOverwritePrompt, ofEnableSizing, ofViewDetail]
+    Left = 560
+    Top = 300
+  end
+end

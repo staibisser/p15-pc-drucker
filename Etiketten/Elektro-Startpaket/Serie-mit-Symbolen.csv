@@ -1,0 +1,8 @@
+Symbol;Zeile1;Zeile2;
+PV-Modul;String 1 +;Dach Süd;
+Wechselrichter;Wechselrichter;DC-Seite;
+Batteriespeicher;Speicher;Keller;
+Steckdose-CH;F2 Steckdosen;Küche;
+Licht;F1 Licht;Erdgeschoss;
+Ladestation;Wallbox;
+Warnung-DC;DC-Leitung;Bei Licht unter Spannung;
