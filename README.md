@@ -23,7 +23,7 @@ Für den P15 gibt es vom Hersteller eine Handy-App. Dieses Programm ist für all
 | --- | --- |
 | macOS 15 oder neuer, Apple Silicon | mit echtem Drucker getestet |
 | macOS 15 oder neuer, Intel | vorgesehen, nicht getestet |
-| Windows 64 Bit | lässt sich kompilieren, noch nie gestartet |
+| Windows 64 Bit | noch nicht getestet|
 
 ## Kompilieren
 
@@ -35,7 +35,7 @@ Nötig ist [Lazarus](https://www.lazarus-ide.org) mit Free Pascal. Verwendet wur
 2. Cmd+F9 drücken. Danach liegt `p15etiketten.app` im selben Ordner.
 3. Die App im Finder doppelklicken und Bluetooth erlauben.
 
-Nicht mit dem Debugger (F9) starten: macOS kann das Programm sonst beim Suchen des Druckers beenden.
+**Nicht mit dem Debugger (F9) starten:** macOS kann das Programm sonst beim Suchen des Druckers beenden.
 
 **Windows**
 
