@@ -2,7 +2,7 @@
 
 Kleines Programm für Mac und PC, das Etiketten auf dem Bluetooth-Etikettendrucker **Pristar P15** (auch als Marklife P15 bekannt) druckt. Geschrieben in Free Pascal mit Lazarus.
 
-Für den P15 gibt es vom Hersteller eine Handy-App. Dieses Programm ist für alle, die ihre Etiketten lieber am Computer schneller und zügier verwalten.
+Für den P15 gibt es vom Hersteller eine Handy-App. Dieses Programm ist für alle, die ihre Etiketten lieber am Computer schnell und einfach verwalten.
 
 ![Beispieletiketten mit Symbolen, links 30 mm, rechts Kabeletiketten](docs/etiketten.png)
 
